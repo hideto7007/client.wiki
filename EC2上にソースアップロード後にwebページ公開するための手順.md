@@ -1,4 +1,10 @@
 
+#### 事前準備
+- EC2インスタンス作成
+- ドメイン発行(DNS済み)
+
+
+
 
 ### EC2インスタンスのセットアップ
 - 最初に、EC2インスタンスをセットアップします。インスタンスを起動し、SSHで接続します。必要なセキュリティグループとキーペアを設定します。
@@ -59,6 +65,7 @@ sudo systemctl restart apache2
     - DNS設定画面→ドメイン選択→DNSレコード設定を利用する→ホスト名追加でEC2のパブリックipアドレスを指定(反映に少し時間がかかる)
 - EC2インスタンス上で以下のコマンドと設定を行う
 ```bash
+// Let's Encriptをインストール
 sudo wget --no-parent -A 'epel-release-*.rpm' https://dl.fedoraproject.org/pub/epel/7/x86_64/Packages/e/
 sudo apt update
 sudo apt install certbot python3-certbot-apache
