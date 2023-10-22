@@ -125,3 +125,8 @@ cat /etc/cron.d/certbot
 sudo cp -r <対象ディレクトリ>/dist/* /var/www/html/
 sudo systemctl restart apache2
 ```
+
+
+### https通信でwebページが表示されないとき
+- EC2が起動してない
+- お名前ドットコムのドメインに設定してるDNSのIPアドレスが異なる
