@@ -7,6 +7,11 @@
 ### EC2インスタンスのセットアップ
 - 最初に、EC2インスタンスをセットアップします。インスタンスを起動し、SSHで接続します。必要なセキュリティグループとキーペアを設定します。
 
+### ソースをサーバー上にアップロード
+```bash
+git clone <clone対象のurl>
+```
+
 ### Node.jsとnpmのインストール
 - Vue 3アプリケーションを実行するために、Node.jsとnpmをEC2インスタンスにインストールします。
 
@@ -59,7 +64,7 @@ sudo systemctl restart apache2
 ## ssl証明書を使ってhttps通信化にする方法
 - ドメイン発行
   - お名前ドットコムやAWS Route53など
-  - お名前ドットコムで発行した場合、DNS設定を行う
+  - お名前ドットコムで発行した場合、DNS設定を行う(Route53の場合、AWS内で完結するため必要ない)
     - DNS設定画面→ドメイン選択→DNSレコード設定を利用する→ホスト名追加でEC2のパブリックipアドレスを指定(反映に少し時間がかかる)
 - EC2インスタンス上で以下のコマンドと設定を行う
 ```bash
@@ -74,7 +79,7 @@ sudo nano /etc/apache2/sites-available/mywebsite.conf
 
 <VirtualHost *:80>
     DocumentRoot /var/www/html/index.html
-    ServerName incomeflowpro.net
+    ServerName incomeflowpro.net 設定済みDNS
 
     ErrorLog ${APACHE_LOG_DIR}/error.log
     CustomLog ${APACHE_LOG_DIR}/access.log combined
@@ -82,7 +87,7 @@ sudo nano /etc/apache2/sites-available/mywebsite.conf
 
 <VirtualHost *:443>
     DocumentRoot /var/www/html/index.html
-    ServerName incomeflowpro.net
+    ServerName incomeflowpro.net 設定済みDNS
 
     SSLEngine on
     SSLCertificateFile /home/ubuntu/ssl/cert.crt
@@ -92,7 +97,7 @@ sudo nano /etc/apache2/sites-available/mywebsite.conf
     CustomLog ${APACHE_LOG_DIR}/access.log combined
 </VirtualHost>
 
-sudo certbot --apache -d <example.com:DNS設定したドメイン名>
+sudo certbot --apache -d <example.com:DNS設定済みドメイン名>
 
 sudo apachectl configtest
 Syntax OK→OKが出ればSSL証明書の設定が完了
@@ -108,3 +113,15 @@ cat /etc/cron.d/certbot
 ```
 
 #### https通信でwebページが表示されれば完了！
+
+
+### Vue本番build手順
+- 更新したソースとnpm run buildでbuildする
+- ローカルや開発環境で更新したソースをgit commit→git push
+- 作業ブランチの差分をmainブランチに取り込み git merge
+- サーバー上に移動して差分取り込み git pull
+- 以下のコマンド実行して apache で起動する際のソース更新
+```bash
+sudo cp -r <対象ディレクトリ>/dist/* /var/www/html/
+sudo systemctl restart apache2
+```
