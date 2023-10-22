@@ -115,7 +115,7 @@ cat /etc/cron.d/certbot
 #### https通信でwebページが表示されれば完了！
 
 
-### Vue本番build手順
+### 本番環境に差分取り込んでbuild実施手順
 - 更新したソースとnpm run buildでbuildする
 - ローカルや開発環境で更新したソースをgit commit→git push
 - 作業ブランチの差分をmainブランチに取り込み git merge
