@@ -79,7 +79,7 @@ sudo nano /etc/apache2/sites-available/mywebsite.conf
 
 <VirtualHost *:80>
     DocumentRoot /var/www/html/index.html
-    ServerName incomeflowpro.net 設定済みDNS
+    ServerName sample.com 設定済みDNS
 
     ErrorLog ${APACHE_LOG_DIR}/error.log
     CustomLog ${APACHE_LOG_DIR}/access.log combined
@@ -87,7 +87,7 @@ sudo nano /etc/apache2/sites-available/mywebsite.conf
 
 <VirtualHost *:443>
     DocumentRoot /var/www/html/index.html
-    ServerName incomeflowpro.net 設定済みDNS
+    ServerName sample.com 設定済みDNS
 
     SSLEngine on
     SSLCertificateFile /home/ubuntu/ssl/cert.crt
